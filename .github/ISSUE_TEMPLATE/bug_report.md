@@ -4,11 +4,13 @@ about: Create a report to help us improve
 labels: bug
 ---
 
-### Describe the bug
+# Bug report
+
+## Describe the bug
 
 A clear and concise description of what the bug is.
 
-### To Reproduce
+## To Reproduce
 
 Steps to reproduce the behavior:
 
@@ -16,20 +18,20 @@ Steps to reproduce the behavior:
 2. Click on '....'
 3. See error
 
-### Expected behavior
+## Expected behavior
 
 A clear and concise description of what you expected to happen.
 
-### Screenshots
+## Screenshots
 
 If applicable, add screenshots to help explain your problem.
 
-### Environment
+## Environment
 
 - OS: [e.g. macOS, Windows]
 - Node version: [e.g. 18.x]
 - Package version(s): [e.g. @myorg/example 0.0.0]
 
-### Additional context
+## Additional context
 
 Add any other context about the problem here.

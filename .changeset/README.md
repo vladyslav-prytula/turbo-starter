@@ -27,7 +27,7 @@ So: **no manual version bumps**. You only add a changeset and merge the version 
 ## Config summary (`.changeset/config.json`)
 
 | Option | Value | Meaning |
-|--------|--------|--------|
+| --- | --- | --- |
 | `baseBranch` | `main` | Version PR targets this branch. |
 | `changelog` | `@changesets/cli/changelog` | Default CHANGELOG generator. |
 | `commit` | `false` | CI creates the version commit (don’t commit locally when running `version-packages`). |
