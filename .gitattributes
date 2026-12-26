@@ -21,3 +21,6 @@
 *.pdf binary
 *.docx binary
 
+
+# Templates for new packages
+*.hbs linguist-vendored
