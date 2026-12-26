@@ -1,8 +1,8 @@
-# Release: version packages and publish to npm via Changesets.
-# Best practice: single release branch (main). On push to main:
-# - If there are pending changesets → opens "Version Packages" PR (version bump + CHANGELOG).
-# - When that PR is merged → runs version-packages then publish (npm publish).
-# Requires: NPM_TOKEN secret (npm auth token with publish rights).
+# Release: version packages and publish to npm with Changesets, from main only.
+# - Pending changesets: opens the "Version Packages" pull request (versions and changelogs).
+# - After that pull request is merged: publishes the packages to npm.
+# npm login: set up trusted publishing for each package (https://docs.npmjs.com/trusted-publishers)
+# or add the secret NPM_TOKEN. Private packages, like the example, are never published.
 
 name: Release
 
@@ -12,10 +12,17 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
 jobs:
   release:
     name: Version and Publish
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
       pull-requests: write
@@ -23,28 +30,29 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: ".nvmrc"
-          registry-url: "https://registry.npmjs.org"
-          cache: "pnpm"
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Create Release Pull Request or Publish
-        id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          version: pnpm run version-packages
-          publish: pnpm run release
-          title: "chore: version packages"
+          version-script: pnpm run version-packages
+          publish-script: pnpm run release
+          pr-title: 'chore: version packages'
+          commit-message: 'chore: version packages'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
