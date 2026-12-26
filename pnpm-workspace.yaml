@@ -23,7 +23,7 @@ catalog:
   '@commitlint/cli': ^21.3.0
   '@commitlint/config-conventional': ^21.3.0
   '@turbo/gen': ^2.11.17
-  '@types/node': ^26.6.12
+  '@types/node': ^24.10.0
   '@vitest/coverage-v8': ^5.1.2
   eslint: ^10.17.0
   eslint-plugin-format: ^2.0.1

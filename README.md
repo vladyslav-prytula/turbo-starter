@@ -98,7 +98,7 @@ Or copy `packages/example` and adjust name, scope, and code. A package in a deep
 - **One release branch:** Release workflow runs only on `main` (single source of truth for versions).
 - **One changeset per logical change:** Run `pnpm changeset`, pick affected packages and bump type (patch/minor/major), write a short summary.
 - **Commit the changeset in the same PR** as the code change.
-- **Publish:** Set up [trusted publishing](https://docs.npmjs.com/trusted-publishers) for each package, or add the secret `NPM_TOKEN` to the repo. Publishable packages use `prepublishOnly: "pnpm build"` so they build before publish.
+- **Publish:** Set up [trusted publishing](https://docs.npmjs.com/trusted-publishers/) for each package, or add the secret `NPM_TOKEN` to the repo. Publishable packages use `prepublishOnly: "pnpm build"` so they build before publish.
 
 Full details and config options: [.changeset/README.md](.changeset/README.md).
 
