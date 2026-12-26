@@ -5,6 +5,7 @@ export default defineConfig({
   outDir: 'dist',
   format: ['esm', 'cjs'],
   platform: 'node',
+  fixedExtension: false, // index.js and index.cjs, as publishConfig in package.json says
   dts: true,
   sourcemap: true,
   clean: true,
