@@ -1,16 +1,37 @@
+# Packages from npm only, at least a week old, and never with weaker proof of origin than before.
+blockExoticSubdeps: true
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+
 packages:
   - apps/*
   - packages/*
   - tooling/*
 
+# Newer versions than the tools below ask for, because the older ones have known security problems.
+overrides:
+  katex: ^0.18.2
+  tinypool: ^2.1.2
+
+# esbuild needs its install script. No other package may run one.
+allowBuilds:
+  esbuild: true
+
 catalog:
-  '@antfu/eslint-config': ^5.2.2
-  '@turbo/gen': ^2.6.3
-  '@types/node': ^22.10.2
-  '@vitest/coverage-v8': ^3.2.4
-  eslint: ^9.35.0
-  eslint-plugin-format: ^1.0.1
-  tsdown: ^0.14.2
-  tsx: ^4.19.2
-  typescript: ^5.9.2
-  vitest: ^3.2.4
+  '@antfu/eslint-config': ^10.0.0
+  '@changesets/cli': ^3.2.0
+  '@commitlint/cli': ^21.3.0
+  '@commitlint/config-conventional': ^21.3.0
+  '@turbo/gen': ^2.11.17
+  '@types/node': ^24.10.0
+  '@vitest/coverage-v8': ^5.1.2
+  eslint: ^10.17.0
+  eslint-plugin-format: ^2.0.1
+  fast-check: ^5.0.1
+  husky: ^9.1.7
+  lint-staged: ^17.7.0
+  tsdown: ^0.23.11
+  tsx: ^4.23.16
+  turbo: ^2.11.17
+  typescript: ^6.0.3
+  vitest: ^5.1.2

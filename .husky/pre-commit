@@ -17,4 +17,7 @@ else
   echo "✅ Committing to branch: $current_branch"
 fi
 
+# Fix and check the staged files
+pnpm exec lint-staged || exit 1
+
 echo "✅ Pre-commit checks passed!"

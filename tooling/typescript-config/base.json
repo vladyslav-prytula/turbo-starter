@@ -18,7 +18,6 @@
     "preserveWatchOutput": true,
     "skipLibCheck": true,
     "strict": true,
-    "downlevelIteration": true,
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
