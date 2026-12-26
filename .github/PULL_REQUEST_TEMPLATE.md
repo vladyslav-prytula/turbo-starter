@@ -1,18 +1,20 @@
-### Summary
+# Pull request
+
+## Summary
 
 Please provide a summary of the changes and the motivation behind them.
 
-### Changes
+## Changes
 
 - [ ] Feature
 - [ ] Fix
 - [ ] Chore/Docs
 
-### Testing
+## Testing
 
 Describe how you tested these changes. Include commands, screenshots, or links to CI runs.
 
-### Checklist
+## Checklist
 
 - [ ] Ran `pnpm run check`
 - [ ] Added/updated tests (if applicable)
